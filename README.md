@@ -2,6 +2,8 @@
 
 Static bilingual (English/Chinese) photography portfolio for portrait enquiries in Abu Dhabi. Published at [shi-xinyuan2004.github.io](https://shi-xinyuan2004.github.io/). Open `index.html` locally, or serve this directory with a simple static server. No build or installation is required.
 
+The About section contains a discreet bilingual link to the current CV PDF at `documents/Xinyuan_Shi_CV.pdf`. This URL is stable for outreach emails and opens in the browser's PDF viewer. Replace the file at the same path when the CV changes.
+
 The homepage opens directly on a 28-photo selected gallery, then offers a 93-photo collection. Three filters cover landmarks, art and architecture, and water. The services page contains the supplied rates and an enquiry estimator. The language switch works on both pages and remembers an explicit choice when browser storage is available.
 
 `travel-portraits.html` is the English-first international visitor entry, with selected portraits, an AED 300/hour private travel portrait offer, and a WhatsApp enquiry that carries preferred date, duration, party size and location. This is a separate experience from the existing services-page rates. The language switch also works on this page. The footer shows one shared, public page-view count across the three pages, using [Hits](https://hits.sh/) only on the published hostname; local previews do not increment it. The count starts when the badge is first loaded on the live site and represents image requests/page views, not unique people or historical visits.

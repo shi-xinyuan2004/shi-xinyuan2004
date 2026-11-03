@@ -94,6 +94,10 @@ h2{font-weight:450;font-size:34px;line-height:1.23;letter-spacing:-1.3px;margin-
 .about-copy h2{font-size:38px;margin-bottom:24px}
 .about-copy>p:not(.eyebrow){font-size:12px;line-height:1.95;color:#81897b;margin-top:14px;max-width:420px}
 .about-copy>.text-link{margin-top:29px;color:#3f503c}
+.about-copy>p.about-cv:not(.eyebrow){display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 20px;border-top:1px solid var(--line);margin-top:27px;padding-top:15px;font-size:10px;line-height:1.6;color:#9aa296}
+.about-cv>a{color:#566650;text-decoration:underline;text-decoration-color:#bfc7b9;text-underline-offset:3px}
+.about-cv>a:hover{color:var(--accent);text-decoration-color:currentColor}
+.about-cv>a>span[aria-hidden]{display:inline-block;margin-left:3px;text-decoration:none}
 .contact-section{display:grid;grid-template-columns:1fr 1.1fr;gap:65px;background:#f0f2eb}
 .contact-intro h2{font-size:43px;line-height:1.17;margin-top:20px;margin-bottom:20px}
 .contact-intro>p:not(.eyebrow){font-size:12px;color:#838d7c;line-height:1.85}
