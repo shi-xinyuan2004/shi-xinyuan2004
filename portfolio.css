@@ -82,6 +82,18 @@ h1>.accent,.about-copy h2>.accent,.contact-intro h2>.accent{color:var(--accent)}
 .archive-toggle .archive-count{font-size:9px;color:#c3d5c8}
 .archive-toggle .archive-count:empty{display:none}
 .archive-toggle>span:last-child{font-size:16px}
+.event-teaser-heading{margin-bottom:24px}
+.event-teaser-aside{max-width:320px;text-align:right}
+.event-teaser-aside .section-description{margin-bottom:12px}
+.event-teaser-aside .text-link{color:#3f5f52}
+.event-teaser-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.event-teaser-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:15px;background:var(--white);padding-bottom:14px;min-width:0}
+.event-teaser-card>img{grid-column:1/-1;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:#e7e9e3}
+.event-teaser-card>span:nth-child(2){display:grid;gap:4px;padding-left:2px}
+.event-teaser-card strong{font-weight:500;font-size:14px;letter-spacing:.4px}
+.event-teaser-card small{font-size:10px;color:var(--muted)}
+.event-teaser-card>span:last-child{font-size:21px;color:var(--accent);padding-right:2px}
+.event-teaser-card:hover strong,.event-teaser-card:focus-visible strong{color:var(--accent)}
 .section-space{padding-top:73px;padding-bottom:73px;border-top:1px solid var(--line)}
 .section-heading{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:32px}
 h2{font-weight:450;font-size:34px;line-height:1.23;letter-spacing:-1.3px;margin-top:18px}
@@ -199,6 +211,11 @@ body.viewer-open{overflow:hidden}
   .section-heading{display:block;margin-bottom:26px}
   h2{font-size:29px;letter-spacing:-1.1px;margin-top:14px}
   .section-description{font-size:10px;margin-top:18px}
+  .event-teaser-aside{text-align:left;max-width:420px}
+  .event-teaser-aside .section-description{margin-bottom:8px}
+  .event-teaser-grid{gap:12px}
+  .event-teaser-card strong{font-size:12px}
+  .event-teaser-card small{font-size:9px}
   .about-portrait{width:min(100%,360px)}
   .about-copy h2{font-size:34px}
   .about-copy>p:not(.eyebrow){font-size:12px}
@@ -226,6 +243,7 @@ body.viewer-open{overflow:hidden}
   #lightbox-counter{font-size:9px;white-space:nowrap}
 }
 @media(max-width:360px){:root{--gutter:18px}.mobile-header{padding:0 18px}.filters{gap:17px}h1{font-size:33px}.work-topline>.eyebrow{font-size:7px}.preview-label{font-size:7px}.contact-value{font-size:14px}.email-value{font-size:12px}}
+@media(max-width:600px){.event-teaser-grid{grid-template-columns:1fr;gap:25px}}
 @media(hover:none){.photo-button .photo-shade{opacity:.56}.photo-button .photo-caption{opacity:1;transform:none}.photo-caption strong{font-size:10px}.photo-caption small{font-size:7px;opacity:.9}.photo-caption>span:last-child{font-size:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 html:lang(zh-CN) h1{font-size:clamp(32px,3.3vw,47px);letter-spacing:-.6px;line-height:1.3}

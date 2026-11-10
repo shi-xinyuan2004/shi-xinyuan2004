@@ -35,7 +35,8 @@
     }));
     expect('all selected thumbnails have alt text', [...d.querySelectorAll('.photo-button img')].every(img => img.alt && img.src.includes('/thumb/')));
     expect('Series section and links removed', !d.querySelector('#series, [href="#series"], [data-series]'));
-    expect('home navigation includes travel portraits', [...d.querySelectorAll('.main-nav .nav-index')].map(node => node.textContent.trim()).join(',') === '01,02,03,04,05' && !!d.querySelector('.main-nav [href*="travel-portraits.html"]'));
+    expect('home navigation includes exhibitions and travel portraits', [...d.querySelectorAll('.main-nav .nav-index')].map(node => node.textContent.trim()).join(',') === '01,02,03,04,05,06' && !!d.querySelector('.main-nav [href*="exhibitions.html"]') && !!d.querySelector('.main-nav [href*="travel-portraits.html"]'));
+    expect('home exhibition entry links to both ADIPEC case studies', [...d.querySelectorAll('.event-teaser-card')].map(link => new URL(link.href).hash).join(',') === '#shenkai,#intlef');
     expect('Other stories removed', !d.querySelector('[data-filter="stories"]') && !d.body.textContent.includes('Other stories'));
     expect('gallery uses natural photo proportions', [...d.querySelectorAll('.photo-button img')].every(uncropped));
     const aboutPortrait = d.querySelector('.about-portrait img');
@@ -70,7 +71,7 @@
     d.querySelector('.desktop-language').click();
     expect('Chinese switch works', d.documentElement.lang === 'zh-CN' && d.querySelector('[data-filter="art"] [data-i18n]').textContent === '艺术与建筑');
     expect('photographer portrait alt switches to Chinese', aboutPortrait.alt.includes('摄影师'));
-    expect('Chinese About and Contact numbering updated', d.querySelector('[data-i18n="about.eyebrow"]').textContent === '04 / 关于我' && d.querySelector('[data-i18n="contact.eyebrow"]').textContent === '05 / 联系我');
+    expect('Chinese About and Contact numbering updated', d.querySelector('[data-i18n="about.eyebrow"]').textContent === '05 / 关于我' && d.querySelector('[data-i18n="contact.eyebrow"]').textContent === '06 / 联系我');
     d.querySelector('.photo-button').click();
     expect('viewer opens display image', d.querySelector('#lightbox').open && d.querySelector('#lightbox-image').src.includes('/display/'));
     d.querySelector('.lightbox-close').click();
@@ -81,7 +82,7 @@
 
     const service = await load('../services.html?lang=en');
     const s = service.contentDocument;
-    expect('services navigation has five numbered entries', [...s.querySelectorAll('.main-nav .nav-index')].map(node => node.textContent.trim()).join(',') === '01,02,03,04,05' && !s.querySelector('[href*="#series"]'));
+    expect('services navigation has six numbered entries', [...s.querySelectorAll('.main-nav .nav-index')].map(node => node.textContent.trim()).join(',') === '01,02,03,04,05,06' && !s.querySelector('[href*="#series"]'));
     expect('services image loaded', s.querySelector('.services-hero-image img').complete && s.querySelector('.services-hero-image img').naturalWidth > 0);
     expect('services portrait uses natural proportions', uncropped(s.querySelector('.services-hero-image img')));
     expect('hourly iPhone minimum AED 398', s.querySelector('#quote-total').textContent.includes('398'));
@@ -116,6 +117,20 @@
     const chineseMessage = new URL(p.querySelector('#travel-whatsapp').href).searchParams.get('text');
     expect('travel Chinese switch updates copy and enquiry', p.documentElement.lang === 'zh-CN' && p.querySelector('#travel-enquire-title').textContent.includes('约一场') && chineseMessage.includes('石鑫媛'));
     travel.remove();
+
+    const exhibition = await load('../exhibitions.html?lang=en');
+    const e = exhibition.contentDocument;
+    expect('exhibition page has two distinct eight-photo cases', e.querySelectorAll('#shenkai [data-exhibition-photo]').length === 8 && e.querySelectorAll('#intlef [data-exhibition-photo]').length === 8);
+    await Promise.all([...e.querySelectorAll('.exhibition-grid img')].map(async img => { img.loading = 'eager'; await img.decode().catch(() => {}); }));
+    expect('exhibition web images load in landscape orientation', [...e.querySelectorAll('.exhibition-grid img')].every(img => img.complete && img.naturalWidth > 0 && img.naturalWidth > img.naturalHeight));
+    e.querySelector('#shenkai [data-exhibition-photo]').click();
+    expect('exhibition viewer stays within the selected case', e.querySelector('#event-lightbox').open && e.querySelector('#event-lightbox-counter').textContent === '01 / 08');
+    e.querySelector('.event-lightbox .lightbox-next').click();
+    expect('exhibition viewer advances', e.querySelector('#event-lightbox-counter').textContent === '02 / 08');
+    e.querySelector('.event-lightbox .lightbox-close').click();
+    e.querySelector('.desktop-language').click();
+    expect('exhibition Chinese copy and title switch', e.documentElement.lang === 'zh-CN' && e.title.includes('石鑫媛') && e.querySelector('#exhibitions-title').textContent.includes('记录展会'));
+    exhibition.remove();
   } catch (error) {
     checks.push({name: String(error), pass: false});
   }
